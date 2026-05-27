@@ -1,37 +1,47 @@
 # claude-skills-lpx
 
-Skills personalizadas para Claude Code e agentes compatíveis.
+Skills personalizadas e curadas para Claude Code e agentes compatíveis.
 
-## Instalação
-
-```bash
-npx skills add seu-usuario/claude-skills-lpx
-```
-
-Ou para instalar uma skill específica:
+## Instalação (todas de uma vez)
 
 ```bash
-npx skills add seu-usuario/claude-skills-lpx --skill site-builder-pro
+npx skills add luispaulorbo/claude-skills-lpx
 ```
 
-## Skills disponíveis
+Ou uma skill específica:
 
-### `site-builder-pro`
-Skill orquestradora que coordena todas as skills de design e qualidade para construir páginas e interfaces production-grade. Nunca entrega resultado com cara de site genérico de IA.
+```bash
+npx skills add luispaulorbo/claude-skills-lpx --skill site-builder-pro
+```
 
-**Dispara automaticamente quando você pede:**
-- "faz uma landing page para..."
-- "cria um dashboard..."
-- "monta uma página de pricing..."
-- "desenvolve um componente de..."
+## Skills disponíveis (12)
 
-**O que aplica automaticamente:**
-- Geração de imagens via nano-banana (quando não há fotos)
-- Design não-genérico (design-taste-frontend + impeccable + emil-design-eng)
-- Micro-interações com Framer Motion spring physics
-- Consistência Tailwind (tailwind-design-system)
-- Auditoria de qualidade: WCAG AA, SEO, Core Web Vitals
+### 🏗️ `site-builder-pro` *(custom)*
+Skill orquestradora para construir páginas/sites production-grade. Coordena todas as outras skills de design, gera imagens via nano-banana quando não há fotos, aplica design não-genérico, micro-interações e auditoria de qualidade.
+
+### 🎨 Design & UI
+| Skill | O que faz |
+|---|---|
+| `design-taste-frontend` | Anti-slop frontend — design com identidade real, não templates |
+| `impeccable` | Polish completo de UI: hierarquia, acessibilidade, motion, tokens |
+| `tailwind-design-system` | Design systems escaláveis com Tailwind CSS v4 |
+| `web-design-guidelines` | Revisão de UI contra boas práticas de interface |
+
+### ⚡ Qualidade & Performance
+| Skill | O que faz |
+|---|---|
+| `web-quality-audit` | Auditoria completa: performance, a11y, SEO, boas práticas |
+| `core-web-vitals` | Otimização de LCP, INP e CLS |
+| `performance` | Performance web: loading, rendering, otimização |
+| `accessibility` | Auditoria WCAG 2.2, navegação por teclado, screen readers |
+| `best-practices` | Segurança, compatibilidade, qualidade de código |
+
+### 🔍 SEO
+| Skill | O que faz |
+|---|---|
+| `seo` | Otimização para mecanismos de busca |
+| `seo-audit` | Auditoria técnica de SEO completa |
 
 ---
 
-Criado com [Claude Code](https://claude.ai/code) + [skills.sh](https://skills.sh)
+Criado com [Claude Code](https://claude.ai/code) · [skills.sh](https://skills.sh)
