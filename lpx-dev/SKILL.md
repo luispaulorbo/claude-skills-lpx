@@ -37,6 +37,8 @@ Then **immediately scan the working directory** for these files before asking an
 | Logo | `logo/`, `assets/logo*`, root `*.svg`, `*.ai`, `*.png` named with brand | Use in header/footer. Extract brand color from it. |
 | Photos / images | `fotos/`, `images/`, `imagens/`, `assets/`, `uploads/`, `media/` | Map to sections that need visuals. |
 
+**Also check for a Figma link** in the user's message or in any context file. If found → go to Figma extraction path in Phase 1.
+
 **Always report what you found** before proceeding. Example:
 > *"Encontrei: `referencias/` com 3 imagens de layout (estilo minimalista, tons terracota), nenhum arquivo de copy — vou gerar, identidade visual detectada: laranja queimado + off-white + serif headlines."*
 
@@ -46,9 +48,17 @@ Then **immediately scan the working directory** for these files before asking an
 
 Extract or generate the brand identity. **This drives every decision that follows.** Every color, font, and copy tone is judged against this definition.
 
-**If a brand/style guide file exists:** Extract → primary color, secondary, accent, neutrals, heading font, body font, voice keywords, personality.
+### Path A — Figma URL provided (best source of truth)
+Call `get_variable_defs` with the Figma node URL → extracts all design tokens (colors, spacing, radius, typography) as CSS-ready variables.
+Then call `get_design_context` on the main frame → extracts component structure, layout, and reference code.
+Then call `get_screenshot` to see the design visually before coding.
+Use extracted tokens directly in `:root` CSS variables — never guess colors that are already defined in Figma.
 
-**If no brand file exists:** Generate based on:
+### Path B — Brand/style guide file exists
+Extract → primary color, secondary, accent, neutrals, heading font, body font, voice keywords, personality.
+
+### Path C — No brand file, no Figma (generate from scratch)
+Generate based on:
 - Industry + type of business
 - Visual cues from `referencias/` folder
 - Any text, name, or context provided by the user
@@ -156,6 +166,13 @@ Action: [use existing OR generate with nano-banana]
 3. **Generated with nano-banana** — for every missing image
 4. **CSS/SVG visuals** — gradients, geometric shapes, abstract textures for decorative areas only
 
+### Logos
+Use `logo_search` (MCP) for:
+- The brand's own logo if not found in `logo/` folder (search by brand name, get TSX component)
+- Partner / client logos for social proof sections ("Empresas que confiam em nós")
+- Tech stack logos for developer-facing sites
+- Always prefer SVG/TSX from `logo_search` over PNG when available — scales perfectly, no quality loss
+
 ### nano-banana Prompt Formula:
 ```
 [Subject + specific action or state] + [environment/setting with details] + [lighting style] + [color palette] + [camera angle/framing] + [mood/feeling] + [what to avoid]
@@ -185,6 +202,24 @@ Action: [use existing OR generate with nano-banana]
 - Lucide React for icons
 - Google Fonts (embed-ready `<link>` tags always included)
 - CSS custom properties for design tokens at `:root`
+
+### 21st.dev Component Workflow
+Before coding any complex UI section, always check 21st.dev for reference quality:
+
+1. **Inspiration first** — call `21st_magic_component_inspiration` with a 2-4 word search query matching the section type (e.g., `"hero section"`, `"pricing table"`, `"testimonials carousel"`, `"faq accordion"`, `"feature grid"`). Study the patterns returned — adapt the best approach, never copy verbatim.
+
+2. **Build with reference** — call `21st_magic_component_builder` for complex components (navbar with mobile menu, pricing cards, testimonials with avatars, animated feature sections, contact forms, before/after sliders). This returns a high-quality snippet adapted to the project context.
+
+3. **Refine after build** — if a component needs polish after integration, call `21st_magic_component_refiner` with the specific aspect to improve (e.g., "make the hover states more tactile", "improve mobile layout", "add stagger animation to the grid").
+
+**When to always use 21st.dev:**
+- Navbar / mobile menu
+- Pricing tables (complex state logic)
+- Testimonial carousels / sliders
+- FAQ accordions
+- Feature comparison tables
+- Hero sections with complex layout
+- Multi-step forms
 
 ### Non-Negotiable Design Rules:
 
@@ -311,9 +346,36 @@ const itemVariants = {
 
 ---
 
-## Phase 8: Pre-Delivery Checklist
+## Phase 8: Live Testing
 
-Run this mentally before outputting the final code:
+After the build is complete, **test the running site** using the Preview MCP before delivering:
+
+### Step 1 — Start the dev server
+Call `preview_start` using the project's launch config. If `.claude/launch.json` doesn't exist, create it first with the correct `runtimeExecutable` (e.g., `npm`), `runtimeArgs` (e.g., `["run", "dev"]`), and `port`.
+
+### Step 2 — Visual check (3 breakpoints)
+Call `preview_screenshot` → review layout at default (desktop) width.
+Call `preview_resize` → set to `375px` width (mobile), screenshot again.
+Call `preview_resize` → set to `768px` width (tablet), screenshot again.
+Fix any layout breaks before proceeding.
+
+### Step 3 — CSS verification
+Call `preview_inspect` on key elements to verify computed styles match the brand definition:
+- Hero headline: check `font-family`, `font-size`, `color`
+- Primary CTA button: check `background-color`, `border-radius`, `padding`
+- Body text: check `font-size`, `line-height`, `color` contrast
+
+### Step 4 — Console errors
+Call `preview_console_logs` with `level: "error"`. Zero errors required before delivery. Fix any that appear.
+
+### Step 5 — Accessibility spot check
+Call `read_page` (Chrome MCP) on the running tab → verify semantic structure, heading hierarchy, and that interactive elements are reachable.
+
+---
+
+## Phase 9: Pre-Delivery Checklist
+
+Run this after live testing:
 
 **Visual:**
 - [ ] No empty areas — every section has visual weight
@@ -343,7 +405,7 @@ Run this mentally before outputting the final code:
 
 ---
 
-## Phase 9: Delivery
+## Phase 10: Delivery
 
 Output in this order:
 
@@ -371,4 +433,30 @@ These run automatically on every project:
 
 ---
 
+---
+
+## MCP Tools Reference
+
+Quick lookup for when to call each MCP tool during the workflow:
+
+| Tool | Phase | When to call |
+|---|---|---|
+| `get_variable_defs` (Figma) | 1 | User provides Figma URL → extract design tokens |
+| `get_design_context` (Figma) | 1 | User provides Figma URL → extract layout + component code |
+| `get_screenshot` (Figma) | 1 | See the Figma design visually before coding |
+| `logo_search` (Magic) | 4 | Brand logo not in assets; partner/client logos for social proof |
+| `21st_magic_component_inspiration` (Magic) | 5 | Before coding any complex section — search for reference patterns |
+| `21st_magic_component_builder` (Magic) | 5 | Build navbar, pricing, testimonials, FAQ, forms, hero sections |
+| `21st_magic_component_refiner` (Magic) | 5/6 | Polish a component's hover states, mobile layout, or animation |
+| `preview_start` (Preview) | 8 | Start dev server for live testing |
+| `preview_screenshot` (Preview) | 8 | Visual check at desktop / tablet / mobile breakpoints |
+| `preview_inspect` (Preview) | 8 | Verify computed CSS matches brand definition |
+| `preview_console_logs` (Preview) | 8 | Catch and fix JS errors before delivery |
+| `preview_resize` (Preview) | 8 | Test responsive breakpoints (375 / 768 / 1280px) |
+| `read_page` (Chrome) | 8 | Accessibility tree — semantic structure and heading hierarchy |
+
+---
+
 *Skills coordinated by this workflow: design-taste-frontend · impeccable · tailwind-design-system · web-quality-audit · nano-banana · motion-framer · accessibility · performance · seo · core-web-vitals · best-practices · web-design-guidelines · emil-design-eng*
+
+*MCP tools used: Figma (get_design_context · get_variable_defs · get_screenshot) · Magic/21st.dev (component_builder · component_inspiration · component_refiner · logo_search) · Claude Preview (preview_start · preview_screenshot · preview_inspect · preview_console_logs · preview_resize) · Claude in Chrome (read_page)*
