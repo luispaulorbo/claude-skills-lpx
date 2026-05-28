@@ -14,7 +14,10 @@ Ou uma skill específica:
 npx skills add luispaulorbo/claude-skills-lpx --skill site-builder-pro
 ```
 
-## Skills disponíveis (12)
+## Skills disponíveis (13)
+
+### 🚀 `lpx-dev` *(custom — skill principal)*
+Skill de desenvolvimento web full-cycle para o workflow LPX. Cobre todo o ciclo: discovery do tipo de site → análise de identidade de marca → geração de copy com SEO → estratégia de imagens com nano-banana → animações Framer Motion → auditoria de qualidade. Verifica automaticamente pastas `referencias/`, arquivos de copy e brand guide. Sites multi-página, landing pages, institucionais, portfólios e mais.
 
 ### 🏗️ `site-builder-pro` *(custom)*
 Skill orquestradora para construir páginas/sites production-grade. Coordena todas as outras skills de design, gera imagens via nano-banana quando não há fotos, aplica design não-genérico, micro-interações e auditoria de qualidade.
